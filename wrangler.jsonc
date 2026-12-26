@@ -9,6 +9,8 @@
   "workers_dev": true,
   // api/_mail.js imports nodemailer; inside the Worker that import is swapped for an SMTP-over-sockets shim.
   "alias": { "nodemailer": "./worker/nodemailer-shim.js" },
+  // Creates dist/ before every deploy, wherever the deploy runs.
+  "build": { "command": "bash tools/build_dist.sh" },
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
