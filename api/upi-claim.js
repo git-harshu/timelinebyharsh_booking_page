@@ -2,7 +2,7 @@
 // Emails Harsh a payment to verify (and acknowledges the visitor). It does not confirm anything by itself.
 import { sendPaymentClaim } from "./_mail.js";
 
-const AMOUNTS = new Set([299, 499, 699]);
+const AMOUNTS = new Set([1499, 1999, 2499]);
 const clean = (v, n) => String(v ?? "").replace(/[\r\n]+/g, " ").trim().slice(0, n);
 
 export default async function handler(req, res) {

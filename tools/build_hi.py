@@ -14,14 +14,14 @@ KEEP = {
  'Find your fit','How it works','Questions','Book a call','Or book a call','What is on your mind?',
  'It is rarely a lack of discipline.','At night','The loop','By Thursday','The fade','At home','The advice',
  'Clarity Finder','Which one sounds like you?','Overthinking','A routine that keeps slipping','A big decision','Someone to talk to',
- 'Suggested session','₹299 · 30 minutes','What helps:','Book this session','Written summary on WhatsApp within 24 hours',
+ 'Suggested session','₹1499 · 30 minutes','What helps:','Book this session','Written summary on WhatsApp within 24 hours',
  'What changes after one honest conversation','See how a call goes','You can say the problem in one sentence.','You leave with three steps, not thirty.','You stop carrying it alone.',
  'How a session goes','Thirty minutes. Just you, me, and the one problem you cannot seem to solve.','You talk','Say it unfiltered.','I ask','Direct questions find the root.','We plan','A plan built on practical wisdom.','Next three steps','Three actions for tomorrow morning.',
  'Pick the length that fits','30 minutes · Google Meet','45 minutes · Google Meet','60 minutes · Google Meet','What is included','Book',
  'Choose a time','Live availability, booked on Google Meet','Open in new tab','About you','Your question','Which session?',
- 'Clarity Call, 30 min, ₹299','Dincharya Reset, 45 min, ₹499','Deep Dive, 60 min, ₹699','General Life Guidance & Sounding Board (₹299)',
+ 'Clarity Call, 30 min, ₹1499','Dincharya Reset, 45 min, ₹1999','Deep Dive, 60 min, ₹2499','General Life Guidance & Sounding Board (₹1499)',
  'Preferred date','Time window','Morning (9 AM – 12 PM)','Afternoon (1 PM – 4 PM)','Evening (6 PM – 9 PM)','Night (9 PM – 11 PM)',
- 'Full name','Email address','City','Age','WhatsApp number','What is the one problem you want to talk about?','Back','Continue','Pay ₹299 securely',
+ 'Full name','Email address','City','Age','WhatsApp number','What is the one problem you want to talk about?','Back','Continue','Pay ₹1499 securely',
  'Rahul Sharma','10-digit number','A few lines is enough.','you@example.com','12 digit number',
  'Booking progress','Explore','Close','UPI QR code',
  'Common questions','Something else on your mind?','Message me on Instagram',
@@ -102,7 +102,7 @@ node('A big decision', 'Ek bada faisla')
 node('A big fork and no honest view.', 'Do raaste hain, aur sachchi raay dene wala koi nahi.')
 node('Someone to talk to', 'Koi jisse baat kar sakein')
 node('Somewhere safe to say it out loud.', 'Ek safe jagah jahan khulkar bol sakein.')
-node('₹299 · 30 minutes', '₹299 · 30 minute')
+node('₹1499 · 30 minutes', '₹1499 · 30 minute')
 node('What helps:', 'Kya kaam aata hai:')
 node('Too many options can feel like a lack of discipline, but it is mostly noise. In thirty minutes we find the one thing that matters and agree three steps for tomorrow.',
      'Bahut saare options discipline ki kami jaise lagte hain, par asal mein woh shor hote hain. 30 minute mein hum woh ek cheez dhoondte hain jo zaroori hai, aur kal ke liye teen kadam tay karte hain.')
@@ -163,10 +163,10 @@ node('Open in new tab', 'Naye tab mein kholein')
 node('About you', 'Aapke baare mein')
 node('Your question', 'Aapka sawaal')
 node('Which session?', 'Kaun sa session?')
-node('Clarity Call, 30 min, ₹299', 'Clarity Call, 30 minute, ₹299')
-node('Dincharya Reset, 45 min, ₹499', 'Dincharya Reset, 45 minute, ₹499')
-node('Deep Dive, 60 min, ₹699', 'Deep Dive, 60 minute, ₹699')
-node('General Life Guidance & Sounding Board (₹299)', 'General life guidance aur baat karne ki jagah (₹299)')
+node('Clarity Call, 30 min, ₹1499', 'Clarity Call, 30 minute, ₹1499')
+node('Dincharya Reset, 45 min, ₹1999', 'Dincharya Reset, 45 minute, ₹1999')
+node('Deep Dive, 60 min, ₹2499', 'Deep Dive, 60 minute, ₹2499')
+node('General Life Guidance & Sounding Board (₹1499)', 'General life guidance aur baat karne ki jagah (₹1499)')
 node('Preferred date', 'Pasand ki date')
 node('Time window', 'Kaun sa time theek rahega')
 node('Morning (9 AM – 12 PM)', 'Subah (9 baje – 12 baje)')
@@ -182,7 +182,7 @@ node('What is the one problem you want to talk about?', 'Woh ek dikkat kya hai j
 attr('placeholder', 'A few lines is enough.', 'Kuch lines kaafi hain.')
 node('Back', 'Peeche')
 node('Continue', 'Aage badhein')
-node('Pay ₹299 securely', '₹299 pay karein')
+node('Pay ₹1499 securely', '₹1499 pay karein')
 
 # faq
 node('Common questions', 'Aam sawaal')
@@ -280,9 +280,9 @@ J = [
  ('Please tick the box to agree.', 'Kripya sahmati ka box tick karein.'),
  ("say('Sending...', '')", "say('Bhej rahe hain...', '')"),
  ('Thank you. You are on the list. I will write when the first guide is ready.', 'Dhanyavaad. Aap list mein hain. Pehli guide tayyar hote hi main likhunga.'),
- ('price: "₹299 · 30 minutes"', 'price: "₹299 · 30 minute"'),
- ('price: "₹499 · 45 minutes"', 'price: "₹499 · 45 minute"'),
- ('price: "₹699 · 60 minutes"', 'price: "₹699 · 60 minute"'),
+ ('price: "₹1499 · 30 minutes"', 'price: "₹1499 · 30 minute"'),
+ ('price: "₹1999 · 45 minutes"', 'price: "₹1999 · 45 minute"'),
+ ('price: "₹2499 · 60 minutes"', 'price: "₹2499 · 60 minute"'),
  ('<b>What helps:</b> Too many options can feel like a lack of discipline, but it is mostly noise. In thirty minutes we find the one thing that matters and agree three steps for tomorrow.', '<b>What helps:</b> Bahut saare options discipline ki kami jaise lagte hain, par asal mein woh shor hote hain. 30 minute mein hum woh ek cheez dhoondte hain jo zaroori hai, aur kal ke liye teen kadam tay karte hain.'),
  ('<b>What helps:</b> A routine borrowed from someone else rarely lasts. We build a simple morning and evening rhythm around your real work hours, one you can keep on a bad day too.', '<b>What helps:</b> Kisi aur se udhaar liya routine kam hi tikta hai. Hum aapke asli kaam ke time ke hisaab se subah-shaam ka aasaan routine banate hain, jo kharab din mein bhi chal sake.'),
  ('<b>What helps:</b> Family and friends give kind advice. You may need an outside view, free of emotional bias, to weigh your options and choose with a calm mind.', '<b>What helps:</b> Ghar waale aur dost pyaar se salah dete hain. Aapko shayad ek bahar ki nazar chahiye, jo bina kisi bhavna ke aapke options tole aur aap shaant mann se chun sakein.'),
