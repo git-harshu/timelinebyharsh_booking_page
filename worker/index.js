@@ -2,10 +2,16 @@
 // The handlers are written as (req, res); this file gives them a tiny req/res on top of fetch().
 import upiClaim from "../api/upi-claim.js";
 import subscribe from "../api/subscribe.js";
+import rzpOrder from "../api/rzp-order.js";
+import rzpVerify from "../api/rzp-verify.js";
+import rzpWebhook from "../api/rzp-webhook.js";
 
 const ROUTES = {
   "/api/upi-claim": upiClaim,
   "/api/subscribe": subscribe,
+  "/api/rzp-order": rzpOrder,
+  "/api/rzp-verify": rzpVerify,
+  "/api/rzp-webhook": rzpWebhook,
 };
 
 async function run(handler, request) {

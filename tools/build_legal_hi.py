@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Writes the Hinglish (Hindi in English letters) legal/about pages into hi/ and keeps the language switch on the English ones.
 Run:  python3 tools/build_legal_hi.py"""
-UPD = '8 November 2026'
+UPD = '27 December 2026'
 IG = '<a href="https://www.instagram.com/timelinebyharsh/" rel="noopener noreferrer">@timelinebyharsh</a>'
 CONTACT = f'Instagram par {IG} ko message karein, ya apni booking confirmation email ya WhatsApp ka reply karein.'
 
@@ -111,12 +111,13 @@ PAGES['privacy.html'] = ('Privacy Policy', f'Aakhri update: {UPD}', 'Timeline by
 <li>Aapki umar aur city</li>
 <li>Aapne kaun sa session chuna, aur pasand ki date aur time</li>
 <li>Aap kis baare mein baat karna chahte hain, aur koi aur baat jo aap batana chahein</li>
-<li>Agar aap UPI se payment karte hain, toh payment ka reference number (UTR) aur woh email jisse aapne book kiya</li>
+<li>Agar aap Razorpay se payment karte hain, toh payment ID, amount, payment ka tareeka, aur checkout par diya gaya email aur phone number</li>
+<li>Agar aap seedhe UPI se payment karte hain, toh payment ka reference number (UTR) aur woh email jisse aapne book kiya</li>
 <li>Agar aap early-access list join karte hain, toh aapka email, optional WhatsApp number aur woh topics jo aap chunte hain</li>
 </ul>
 <p>Calendar se book karne par scheduling service woh jaankari maangti hai jo use chahiye, jaise aapka naam aur email.</p>
 <p>Aapki dikkat ka byora personal ho sakta hai. Kripya wahi batayein jisme aap comfortable hon.</p>
-<p>Main aapke card, UPI ya bank ki detail <strong>nahi</strong> dekhta aur na rakhta hoon. Aap payment apne UPI app se seedhe karte hain, isliye main sirf wo transaction reference (UTR) dekhta hoon jo aap mujhe bhejte hain.</p>
+<p>Main aapke card, UPI ya bank ki detail <strong>nahi</strong> dekhta aur na rakhta hoon. Razorpay checkout se payment karne par ye details Razorpay sambhalta hai. Agar aap apne UPI app se seedhe payment karte hain, toh main sirf wo transaction reference (UTR) dekhta hoon jo aap mujhe bhejte hain.</p>
 
 <h2>Main iska kya karta hoon</h2>
 <ul>
@@ -132,6 +133,7 @@ PAGES['privacy.html'] = ('Privacy Policy', f'Aakhri update: {UPD}', 'Timeline by
 <p>Service chalane ke liye main in companies ki madad leta hoon. Sabki apni privacy policy hai.</p>
 <ul>
 <li><strong>Cal.com</strong> aur <strong>Google</strong> (Calendar, Meet aur Gmail): scheduling, video call aur booking emails.</li>
+<li><strong>Razorpay</strong>: uske checkout se kiye gaye payments aur unke refunds.</li>
 <li><strong>WhatsApp</strong>: follow-up messages aur aapki likhit summary.</li>
 <li><strong>Google Fonts</strong>: is site ke fonts load karta hai, yaani aapka browser Google se judta hai.</li>
 <li><strong>Amazon</strong>: kitaabon ke links affiliate links hain. Link par click karne ke baad ki baatein Amazon ki site par Amazon sambhalta hai.</li>
@@ -148,7 +150,7 @@ PAGES['privacy.html'] = ('Privacy Policy', f'Aakhri update: {UPD}', 'Timeline by
 <p>Agar aapki umar 18 saal se kam hai, toh kripya mata-pita ya guardian ki jaankari aur sahmati se hi book karein. Main umar isiliye poochta hoon.</p>
 
 <h2>Security</h2>
-<p>Ye site HTTPS par chalti hai aur payment aap apne UPI app se karte hain. Koi bhi system poori tarah surakshit nahi hota, isliye kripya booking form mein sensitive documents ya passwords na bhejein.</p>
+<p>Ye site HTTPS par chalti hai aur payment aap Razorpay ke checkout ya apne UPI app se karte hain. Koi bhi system poori tarah surakshit nahi hota, isliye kripya booking form mein sensitive documents ya passwords na bhejein.</p>
 
 <h2>Cookies</h2>
 <p><a href="cookies.html">Cookie policy</a> dekhein.</p>
@@ -170,9 +172,9 @@ PAGES['terms.html'] = ('Terms of Use', f'Aakhri update: {UPD}', 'Timeline by Har
 
 <h2>Booking aur payment</h2>
 <ul>
-<li>Aap calendar se book karte hain. Booking ke baad aap UPI se payment karte hain aur main aapka slot confirm karta hoon.</li>
+<li>Aap calendar se book karte hain. Booking ke baad aap Razorpay se ya seedhe UPI se online payment karte hain, jaisa page par dikhe, aur main aapka slot confirm karta hoon.</li>
 <li>Aapka slot tab pakka hota hai jab aapki booking ya payment confirm ho jaaye.</li>
-<li>Calendar se ki gayi booking tab tak sirf request hoti hai jab tak main use confirm na karoon. Agar aap UPI se pay karte hain, toh payment dikhne ke baad main booking confirm karta hoon.</li>
+<li>Calendar se ki gayi booking tab tak sirf request hoti hai jab tak main use confirm na karoon. Payment dikhne ke baad main booking confirm karta hoon.</li>
 <li>Kripya sahi jaankari dein. Mujhe aapse email ya WhatsApp par sampark karna pad sakta hai.</li>
 <li>Time badalne aur refund ke niyam <a href="refund.html">refund policy</a> mein hain.</li>
 </ul>
@@ -231,7 +233,7 @@ PAGES['refund.html'] = ('Refunds and Rescheduling', f'Aakhri update: {UPD}', 'Ti
 <p>Agar kuch gadbad hui aur upar ki koi baat fit nahi baithti, toh mujhe likhein. Main imaandaari se dekhkar case ke hisaab se faisla karoonga.</p>
 
 <h2>Refund kaise milta hai</h2>
-<p>Manzoor hua refund UPI se aapke paas wapas aata hai. Isme aam taur par 5 se 7 kaam-kaaji din lagte hain, aapke bank ya UPI app ke hisaab se.</p>
+<p>Agar aapne Razorpay se payment kiya tha, toh manzoor hua refund usi payment method par wapas aata hai. Agar seedhe UPI se kiya tha, toh UPI se wapas aata hai. Isme aam taur par 5 se 7 kaam-kaaji din lagte hain, aapke bank ya UPI app ke hisaab se.</p>
 
 <h2>Kaise maangein</h2>
 <p>{CONTACT} Kripya woh naam aur email batayein jisse book kiya tha, aur payment ID agar aapke paas ho.</p>
@@ -252,6 +254,7 @@ PAGES['cookies.html'] = ('Cookie Policy', f'Aakhri update: {UPD}', 'Timeline by 
 <p>Page ke kuch hisse doosri companies se load hote hain. Load hone par woh apni cookies ya waisi hi storage laga sakti hain, jin par mera control nahi hai:</p>
 <ul>
 <li><strong>Cal.com</strong>: page par booking ka calendar.</li>
+<li><strong>Razorpay</strong>: sirf tab jab aap uske checkout se payment shuru karein.</li>
 <li><strong>Google Fonts</strong>: fonts load karta hai. Iske liye aapka browser Google se judta hai.</li>
 <li><strong>Amazon</strong>: sirf tab jab aap kitaab ka link kholkar is site se bahar jaayein.</li>
 </ul>

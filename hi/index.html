@@ -1457,6 +1457,9 @@
     .utr input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(255,111,30,0.15); }
     .utr .btn-solid { width: 100%; margin-top: 0.6rem; }
     .utr .btn-solid:disabled { opacity: 0.55; }
+    .rzp-block .btn-solid { width: 100%; max-width: 20rem; }
+    .rzp-block .btn-solid:disabled { opacity: 0.55; }
+    .rzp-note { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.75rem; }
     .pay-err { color: #B42318; font-size: 0.8rem; min-height: 1rem; margin: 0.25rem 0 0; }
     .pay-done { color: var(--text); font-size: 0.975rem; line-height: 1.6; padding: 1rem 0 0.25rem; }
     .pay-modal[hidden] ~ * {}
@@ -2286,11 +2289,11 @@
     <div class="container">
       <h2 class="section-heading rise">Choose a time</h2>
       <p class="section-intro">
-        Calendar se khaali slot chunein. Booking ke baad aap UPI se payment karte hain aur main aapka slot confirm karta hoon.
+        Calendar se khaali slot chunein. Booking ke baad aap online payment karte hain aur main aapka slot confirm karta hoon.
       </p>
 
 
-      <!-- Cal.com booking (the UPI step opens after a booking) -->
+      <!-- Cal.com booking (the payment step opens after a booking) -->
       <div class="tab-panel active" id="panel-cal">
         <div class="cal-container">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;flex-wrap:wrap;gap:0.5rem">
@@ -2382,13 +2385,21 @@
 
   
 
-  <!-- UPI payment step (shown after a Cal.com booking is requested) -->
+  <!-- Payment step (shown after a Cal.com booking is requested): Razorpay when it is switched on, otherwise UPI -->
   <div class="pay-modal" id="payModal" hidden role="dialog" aria-modal="true" aria-labelledby="payTitle">
     <div class="pay-card">
       <button type="button" class="pay-close" id="payClose" aria-label="Close">&times;</button>
       <p class="pay-kicker">Booking requested</p>
       <h3 id="payTitle">One last step</h3>
       <p class="pay-sub" id="paySub"></p>
+
+      <div id="rzpBlock" class="rzp-block" hidden>
+        <p class="pay-lead">Apna slot pakka karne ke liye payment karein. Payment dikhte hi main booking confirm kar doonga.</p>
+        <div class="pay-amount" id="rzpAmount"></div>
+        <button type="button" class="btn-solid" id="rzpPay">Pay now</button>
+        <p class="pay-err" id="rzpErr" role="alert"></p>
+        <p class="rzp-note">Payment Razorpay sambhalta hai. Main aapke card ya bank ki detail kabhi nahi dekhta.</p>
+      </div>
 
       <div id="payBlock">
         <p class="pay-lead">Apna slot pakka karne ke liye payment karein. Payment dikhte hi main booking confirm kar doonga.</p>
@@ -2548,7 +2559,8 @@
   </script>
 
   <script>
-    /* UPI payment step after a Cal.com booking.
+    /* Payment step after a Cal.com booking. Razorpay is used when /api/rzp-order says it is enabled;
+       if it is off or cannot start, the UPI step below is shown instead.
        Set upiId to Harsh's UPI ID (ideally a business VPA). While it is empty the step shows a plain thank-you and no QR. */
     (function () {
       var SITE = { upiId: 'harshitup9335-2@oksbi', upiName: 'Harsh Upadhyay' };
@@ -2557,7 +2569,9 @@
       var modal = document.getElementById('payModal');
       if (!modal) return;
       var $ = function (id) { return document.getElementById(id); };
-      var current = { slug: 'clarity-call-30', when: '' };
+      var current = { slug: 'clarity-call-30', when: '', uid: '' };
+      var rzpOn = false;
+      fetch('/api/rzp-order').then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) { rzpOn = j.enabled === true; }).catch(function () {});
 
       function slugNow(data) {
         var s = data && data.eventType && data.eventType.slug;
@@ -2575,10 +2589,24 @@
       }
       function open(data) {
         current.slug = slugNow(data); current.when = when(data);
-        var amount = PRICE[current.slug];
+        current.uid = (data && (data.uid || (data.booking && data.booking.uid))) || '';
         $('paySub').textContent = NAME[current.slug] + (current.when ? ' · ' + current.when : '');
         $('payDone').hidden = true;
         $('utrErr').textContent = '';
+        if (rzpOn) showRzp(); else showUpi();
+        modal.hidden = false;
+        document.body.style.overflow = 'hidden';
+      }
+      function showRzp() {
+        $('payBlock').hidden = true;
+        $('rzpAmount').textContent = '\u20B9' + PRICE[current.slug];
+        $('rzpErr').textContent = '';
+        $('rzpPay').disabled = false;
+        $('rzpBlock').hidden = false;
+      }
+      function showUpi() {
+        var amount = PRICE[current.slug];
+        $('rzpBlock').hidden = true;
         if (SITE.upiId) {
           var link = 'upi://pay?pa=' + encodeURIComponent(SITE.upiId) + '&pn=' + encodeURIComponent(SITE.upiName) + '&am=' + amount + '&cu=INR&tn=' + encodeURIComponent(NAME[current.slug] + ' booking');
           $('payAmount').textContent = '\u20B9' + amount;
@@ -2594,10 +2622,44 @@
           $('payDone').hidden = false;
           $('payDone').textContent = 'Dhanyavaad. Aapki booking request ho gayi hai. Main jald hi email se confirm karunga.';
         }
-        modal.hidden = false;
-        document.body.style.overflow = 'hidden';
       }
       function close() { modal.hidden = true; document.body.style.overflow = ''; }
+
+      function post(url, body) {
+        return fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+          .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || ''); return j; }); });
+      }
+      function loadCheckout() {
+        if (window.Razorpay) return Promise.resolve();
+        return new Promise(function (ok, bad) {
+          var s = document.createElement('script');
+          s.src = 'https://checkout.razorpay.com/v1/checkout.js'; s.onload = ok; s.onerror = bad;
+          document.head.appendChild(s);
+        });
+      }
+      function paid(res) {
+        /* the money may have left the customer's account, so never offer to pay again from here */
+        $('rzpBlock').hidden = true; $('payDone').hidden = false;
+        $('payDone').textContent = 'Aapka payment check ho raha hai';
+        modal.hidden = false; document.body.style.overflow = 'hidden';
+        post('/api/rzp-verify', res).then(function (j) { if (!j.paid) throw new Error();
+          $('payDone').textContent = 'Payment mil gaya, dhanyavaad. Main aapki booking confirm karoonga aur Cal.com aapko Meet link email kar dega.';
+        }).catch(function () {
+          $('payDone').textContent = 'Main aapka payment yahan check nahi kar paaya. Kripya dobara payment na karein. Is payment ID ke saath mujhe Instagram par message karein: ' + res.razorpay_payment_id;
+        });
+      }
+      $('rzpPay').addEventListener('click', function () {
+        var btn = $('rzpPay'); btn.disabled = true; $('rzpErr').textContent = '';
+        Promise.all([post('/api/rzp-order', { slug: current.slug, slot: current.when, uid: current.uid }), loadCheckout()]).then(function (r) {
+          var o = r[0];
+          new window.Razorpay({
+            key: o.key_id, order_id: o.order_id, amount: o.amount, currency: o.currency,
+            name: 'Timeline by Harsh', description: NAME[current.slug], theme: { color: '#FF6F1E' },
+            handler: paid,
+            modal: { ondismiss: function () { btn.disabled = false; $('rzpErr').textContent = 'Payment poora nahi hua. Aap dobara koshish kar sakte hain.'; } }
+          }).open();
+        }).catch(showUpi);
+      });
 
       $('payClose').addEventListener('click', close);
       modal.addEventListener('click', function (e) { if (e.target === modal) close(); });

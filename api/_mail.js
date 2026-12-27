@@ -157,3 +157,36 @@ export async function sendSignup({ email, whatsapp, interests }) {
   jobs.push(t.sendMail({ from, to: email, replyTo: owner, subject: "You are on the list", html: shell("You are on the list", ack) }));
   return Promise.allSettled(jobs);
 }
+
+
+// 5) Razorpay payment received (called by the webhook, after the signature and the amount are checked).
+export async function sendPaidBooking(p) {
+  const t = transport();
+  const from = `"Harsh | Timeline by Harsh" <${process.env.GMAIL_USER}>`;
+  const owner = process.env.OWNER_EMAIL || process.env.GMAIL_USER;
+  const { session, slot, booking } = p.notes;
+  const email = /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]{2,}$/.test(p.email || "") ? p.email : "";
+  const amount = "\u20B9" + p.amount / 100;
+
+  const table = `<table style="border-collapse:collapse;width:100%;background:#FAF8F5;border:1px solid #E7E2D9;border-radius:8px;overflow:hidden">
+    ${row("Session", session)}
+    ${row("Slot", slot)}
+    ${row("Amount paid", amount)}
+    ${row("Email given to Razorpay", email)}
+    ${row("Phone given to Razorpay", p.contact)}
+    ${row("Payment method", p.method)}
+    ${row("Payment ID", p.id)}
+    ${row("Cal.com booking", booking)}
+  </table>
+  <p style="font-size:14px;line-height:1.6;color:#5E6470;margin-top:16px">Razorpay has received this payment. Accept the booking in Cal.com (Bookings, Unconfirmed) so the customer gets the Meet link.</p>`;
+  const jobs = [
+    t.sendMail({ from, to: owner, replyTo: email || undefined, subject: `Paid: ${amount} for ${session}`, html: shell("Payment received", table) })
+  ];
+  if (email) {
+    const ack = `<p style="font-size:15px;line-height:1.6;color:#21252B">Thank you. I have received your payment of <b>${esc(amount)}</b> for <b>${esc(session)}</b>.</p>
+    <p style="font-size:14px;line-height:1.6;color:#5E6470">Slot: <b>${esc(slot)}</b><br>Payment ID: <b>${esc(p.id)}</b></p>
+    <p style="font-size:14px;line-height:1.6;color:#5E6470">I will confirm your booking, and Cal.com will then email you the Google Meet link. If you do not hear from me within a few hours, reply to this email.</p>`;
+    jobs.push(t.sendMail({ from, to: email, replyTo: owner, subject: "I received your payment", html: shell("Payment received", ack) }));
+  }
+  return Promise.allSettled(jobs);
+}

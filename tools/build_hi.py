@@ -157,7 +157,7 @@ node('Seven days of WhatsApp voice-note follow-up', 'Saat din WhatsApp voice not
 
 # booking
 node('Choose a time', 'Time chunein')
-node('Pick a free slot on the calendar. After you book, you pay by UPI and I confirm your slot.', 'Calendar se khaali slot chunein. Booking ke baad aap UPI se payment karte hain aur main aapka slot confirm karta hoon.')
+node('Pick a free slot on the calendar. After you book, you pay online and I confirm your slot.', 'Calendar se khaali slot chunein. Booking ke baad aap online payment karte hain aur main aapka slot confirm karta hoon.')
 node('Live availability, booked on Google Meet', 'Live availability, Google Meet par book hoga')
 node('Open in new tab', 'Naye tab mein kholein')
 node('About you', 'Aapke baare mein')
@@ -229,6 +229,7 @@ node('Booking requested', 'Booking request mil gayi')
 node('One last step', 'Bas ek aakhri kadam')
 node('Pay to confirm your slot. I confirm the booking once I see the payment.', 'Apna slot pakka karne ke liye payment karein. Payment dikhte hi main booking confirm kar doonga.')
 node('Pay with UPI app', 'UPI app se pay karein')
+node('Razorpay handles the payment. I never see your card or bank details.', 'Payment Razorpay sambhalta hai. Main aapke card ya bank ki detail kabhi nahi dekhta.')
 node('Email you booked with', 'Jis email se book kiya')
 attr('placeholder', 'you@example.com', 'aap@example.com')
 node('UTR or reference number from your UPI app', 'UPI app mein dikhne wala UTR ya reference number')
@@ -292,6 +293,10 @@ J = [
  ('Please enter the email you booked with.', 'Kripya woh email likhein jisse book kiya tha.'),
  ('Please enter the UTR or reference number from your UPI app.', 'Kripya UPI app wala UTR ya reference number likhein.'),
  ('Something went wrong.', 'Kuch gadbad ho gayi.'),
+ ('Checking your payment', 'Aapka payment check ho raha hai'),
+ ('Payment received, thank you. I will confirm your booking, and Cal.com will email you the Meet link.', 'Payment mil gaya, dhanyavaad. Main aapki booking confirm karoonga aur Cal.com aapko Meet link email kar dega.'),
+ ('I could not check your payment here. Please do not pay again. Message me on Instagram with this payment ID: ', 'Main aapka payment yahan check nahi kar paaya. Kripya dobara payment na karein. Is payment ID ke saath mujhe Instagram par message karein: '),
+ ('Payment not completed. You can try again.', 'Payment poora nahi hua. Aap dobara koshish kar sakte hain.'),
  ('Thank you. I will check the payment and confirm your booking. Cal.com will email you the Meet link once it is confirmed.', 'Dhanyavaad. Main payment dekhkar aapki booking confirm karoonga. Confirm hote hi Cal.com aapko Meet link email kar dega.'),
  ("btn.disabled = false; btn.textContent = 'I have paid'", "btn.disabled = false; btn.textContent = 'Maine pay kar diya'"),
  ("btn.textContent = 'Sending'", "btn.textContent = 'Bhej rahe hain'"),
