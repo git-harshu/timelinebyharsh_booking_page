@@ -172,9 +172,9 @@ PAGES['terms.html'] = ('Terms of Use', f'Aakhri update: {UPD}', 'Timeline by Har
 
 <h2>Booking aur payment</h2>
 <ul>
-<li>Aap calendar se book karte hain. Booking ke baad aap Razorpay se ya seedhe UPI se online payment karte hain, jaisa page par dikhe, aur main aapka slot confirm karta hoon.</li>
-<li>Aapka slot tab pakka hota hai jab aapki booking ya payment confirm ho jaaye.</li>
-<li>Calendar se ki gayi booking tab tak sirf request hoti hai jab tak main use confirm na karoon. Payment dikhne ke baad main booking confirm karta hoon.</li>
+<li>Aap calendar se book karte hain. Phir aap Razorpay se ya seedhe UPI se online payment karte hain, jaisa page par dikhe.</li>
+<li>Payment milne ke baad hi aapki booking poori hoti hai. Razorpay payments apne aap check hote hain. Seedhe UPI payments main khud check karta hoon.</li>
+<li>Payment karne tak aapka chuna hua slot sirf ek request hai. Payment na hone par lagbhag 30 minute baad slot khul sakta hai, taaki doosre log book kar sakein.</li>
 <li>Kripya sahi jaankari dein. Mujhe aapse email ya WhatsApp par sampark karna pad sakta hai.</li>
 <li>Time badalne aur refund ke niyam <a href="refund.html">refund policy</a> mein hain.</li>
 </ul>

@@ -5,6 +5,7 @@ import subscribe from "../api/subscribe.js";
 import rzpOrder from "../api/rzp-order.js";
 import rzpVerify from "../api/rzp-verify.js";
 import rzpWebhook from "../api/rzp-webhook.js";
+import { releaseUnpaid } from "../api/_cal.js";
 
 const ROUTES = {
   "/api/upi-claim": upiClaim,
@@ -44,6 +45,10 @@ async function run(handler, request) {
 }
 
 export default {
+  // every 5 minutes (see "triggers" in wrangler.jsonc): release slots nobody paid for
+  async scheduled() {
+    await releaseUnpaid();
+  },
   async fetch(request, env) {
     const { pathname } = new URL(request.url);
     const handler = ROUTES[pathname];

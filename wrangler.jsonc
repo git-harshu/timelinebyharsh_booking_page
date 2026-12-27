@@ -16,7 +16,12 @@
     "binding": "ASSETS",
     "run_worker_first": ["/api/*"]
   },
+  // Remembers which bookings were paid or claimed by UPI (api/_state.js).
+  "kv_namespaces": [{ "binding": "STATE", "id": "373808767ae94c51b873384ed3fd4cca" }],
+  // Declines unpaid booking requests after 30 minutes (needs CAL_API_KEY).
+  "triggers": { "crons": ["*/5 * * * *"] },
   "observability": { "enabled": true }
   // Secrets (wrangler secret put): GMAIL_USER, GMAIL_APP_PASSWORD, OWNER_EMAIL,
-  // RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET, RAZORPAY_WEBHOOK_SECRET (until all three are set, the site uses the UPI step)
+  // RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET, RAZORPAY_WEBHOOK_SECRET (until all three are set, only UPI is shown),
+  // CAL_API_KEY (accepts paid bookings and releases unpaid ones; without it Harsh accepts by hand)
 }

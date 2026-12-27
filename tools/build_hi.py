@@ -157,7 +157,7 @@ node('Seven days of WhatsApp voice-note follow-up', 'Saat din WhatsApp voice not
 
 # booking
 node('Choose a time', 'Time chunein')
-node('Pick a free slot on the calendar. After you book, you pay online and I confirm your slot.', 'Calendar se khaali slot chunein. Booking ke baad aap online payment karte hain aur main aapka slot confirm karta hoon.')
+node('Pick a free slot on the calendar, then pay online. Your booking is complete only after payment.', 'Calendar se khaali slot chunein, phir online payment karein. Payment ke baad hi aapki booking poori hoti hai.')
 node('Live availability, booked on Google Meet', 'Live availability, Google Meet par book hoga')
 node('Open in new tab', 'Naye tab mein kholein')
 node('About you', 'Aapke baare mein')
@@ -227,7 +227,10 @@ node('Guidance calls are not therapy, medical, legal or financial advice. Book l
 attr('aria-label', 'Close', 'Band karein')
 node('Booking requested', 'Booking request mil gayi')
 node('One last step', 'Bas ek aakhri kadam')
-node('Pay to confirm your slot. I confirm the booking once I see the payment.', 'Apna slot pakka karne ke liye payment karein. Payment dikhte hi main booking confirm kar doonga.')
+node('Your booking is complete only after you pay.', 'Payment ke baad hi aapki booking poori hoti hai.')
+node('Unpaid requests are released after about 30 minutes.', 'Payment na hone par lagbhag 30 minute baad slot khul jaata hai.')
+node('I check these payments by hand, so confirming takes longer.', 'Ye payments main khud check karta hoon, isliye confirm hone mein zyada time lagta hai.')
+node('Your slot is not booked yet. Pay to complete your booking.', 'Aapka slot abhi book nahi hua hai. Booking poori karne ke liye payment karein.')
 node('Pay with UPI app', 'UPI app se pay karein')
 node('Razorpay handles the payment. I never see your card or bank details.', 'Payment Razorpay sambhalta hai. Main aapke card ya bank ki detail kabhi nahi dekhta.')
 node('Email you booked with', 'Jis email se book kiya')
@@ -293,6 +296,7 @@ J = [
  ('Please enter the email you booked with.', 'Kripya woh email likhein jisse book kiya tha.'),
  ('Please enter the UTR or reference number from your UPI app.', 'Kripya UPI app wala UTR ya reference number likhein.'),
  ('Something went wrong.', 'Kuch gadbad ho gayi.'),
+ ('Razorpay could not start. Please try again, or pay by UPI below.', 'Razorpay shuru nahi ho paaya. Kripya dobara koshish karein, ya neeche UPI se pay karein.'),
  ('Checking your payment', 'Aapka payment check ho raha hai'),
  ('Payment received, thank you. I will confirm your booking, and Cal.com will email you the Meet link.', 'Payment mil gaya, dhanyavaad. Main aapki booking confirm karoonga aur Cal.com aapko Meet link email kar dega.'),
  ('I could not check your payment here. Please do not pay again. Message me on Instagram with this payment ID: ', 'Main aapka payment yahan check nahi kar paaya. Kripya dobara payment na karein. Is payment ID ke saath mujhe Instagram par message karein: '),

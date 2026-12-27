@@ -160,33 +160,40 @@ export async function sendSignup({ email, whatsapp, interests }) {
 
 
 // 5) Razorpay payment received (called by the webhook, after the signature and the amount are checked).
-export async function sendPaidBooking(p) {
+// confirmed: the booking was accepted in Cal.com. duplicate: this booking had already been paid.
+export async function sendPaidBooking(p, { confirmed = false, duplicate = false, attendee } = {}) {
   const t = transport();
   const from = `"Harsh | Timeline by Harsh" <${process.env.GMAIL_USER}>`;
   const owner = process.env.OWNER_EMAIL || process.env.GMAIL_USER;
   const { session, slot, booking } = p.notes;
-  const email = /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]{2,}$/.test(p.email || "") ? p.email : "";
+  const good = (v) => (/^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]{2,}$/.test(v || "") ? v : "");
+  const email = good(attendee?.email) || good(p.email);   // the address they booked with comes first
+  const next = duplicate ? "This booking had already been paid. Check both payments in Razorpay and refund one of them."
+    : confirmed ? "The booking is confirmed in Cal.com. You do not need to do anything."
+    : "I could not confirm this booking automatically. Open Cal.com (Bookings) and accept it. If the slot was already released, offer a new time or refund the payment.";
+  const title = duplicate ? "Paid twice, please check" : confirmed ? "Paid and confirmed" : "Paid, please confirm the booking";
   const amount = "\u20B9" + p.amount / 100;
 
   const table = `<table style="border-collapse:collapse;width:100%;background:#FAF8F5;border:1px solid #E7E2D9;border-radius:8px;overflow:hidden">
     ${row("Session", session)}
     ${row("Slot", slot)}
     ${row("Amount paid", amount)}
-    ${row("Email given to Razorpay", email)}
+    ${attendee?.name ? row("Name", attendee.name) : ""}
+    ${row("Email", email)}
     ${row("Phone given to Razorpay", p.contact)}
     ${row("Payment method", p.method)}
     ${row("Payment ID", p.id)}
     ${row("Cal.com booking", booking)}
   </table>
-  <p style="font-size:14px;line-height:1.6;color:#5E6470;margin-top:16px">Razorpay has received this payment. Accept the booking in Cal.com (Bookings, Unconfirmed) so the customer gets the Meet link.</p>`;
+  <p style="font-size:14px;line-height:1.6;color:#5E6470;margin-top:16px">${next}</p>`;
   const jobs = [
-    t.sendMail({ from, to: owner, replyTo: email || undefined, subject: `Paid: ${amount} for ${session}`, html: shell("Payment received", table) })
+    t.sendMail({ from, to: owner, replyTo: email || undefined, subject: `${title}: ${amount} for ${session}`, html: shell(title, table) })
   ];
   if (email) {
     const ack = `<p style="font-size:15px;line-height:1.6;color:#21252B">Thank you. I have received your payment of <b>${esc(amount)}</b> for <b>${esc(session)}</b>.</p>
     <p style="font-size:14px;line-height:1.6;color:#5E6470">Slot: <b>${esc(slot)}</b><br>Payment ID: <b>${esc(p.id)}</b></p>
-    <p style="font-size:14px;line-height:1.6;color:#5E6470">I will confirm your booking, and Cal.com will then email you the Google Meet link. If you do not hear from me within a few hours, reply to this email.</p>`;
-    jobs.push(t.sendMail({ from, to: email, replyTo: owner, subject: "I received your payment", html: shell("Payment received", ack) }));
+    <p style="font-size:14px;line-height:1.6;color:#5E6470">${duplicate ? "This booking had already been paid, so I will check it and refund the extra payment." : confirmed ? "Your booking is confirmed. Cal.com will email you the Google Meet link separately." : "I will confirm your booking, and Cal.com will then email you the Google Meet link. If you do not hear from me within a few hours, reply to this email."}</p>`;
+    jobs.push(t.sendMail({ from, to: email, replyTo: owner, subject: confirmed && !duplicate ? "Payment received, your booking is confirmed" : "I received your payment", html: shell("Payment received", ack) }));
   }
   return Promise.allSettled(jobs);
 }
