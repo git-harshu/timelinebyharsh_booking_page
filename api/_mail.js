@@ -161,23 +161,26 @@ export async function sendSignup({ email, whatsapp, interests }) {
 
 // 5) Razorpay payment received (called by the webhook, after the signature and the amount are checked).
 // confirmed: the booking was accepted in Cal.com. duplicate: this booking had already been paid.
-export async function sendPaidBooking(p, { confirmed = false, duplicate = false, attendee } = {}) {
+// short: less than the price arrived. uncaptured: Razorpay has not collected the money yet.
+export async function sendPaidBooking(p, { confirmed = false, duplicate = false, short = false, uncaptured = false, attendee } = {}) {
   const t = transport();
   const from = `"Harsh | Timeline by Harsh" <${process.env.GMAIL_USER}>`;
   const owner = process.env.OWNER_EMAIL || process.env.GMAIL_USER;
   const { session, slot, booking } = p.notes;
   const good = (v) => (/^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]{2,}$/.test(v || "") ? v : "");
   const email = good(attendee?.email) || good(p.email);   // the address they booked with comes first
-  const next = duplicate ? "This booking had already been paid. Check both payments in Razorpay and refund one of them."
+  const next = short ? `This is less than the price of \u20B9${p.price}, probably because of a Razorpay offer. The slot is on hold and is not confirmed. ${uncaptured ? "Razorpay has not collected this money yet, so open the payment in Razorpay and capture it if you want to keep it. " : ""}To accept, confirm the booking in Cal.com (Bookings). Otherwise decline it there and refund the payment in Razorpay.`
+    : duplicate ? "This booking had already been paid. Check both payments in Razorpay and refund one of them."
     : confirmed ? "The booking is confirmed in Cal.com. You do not need to do anything."
     : "I could not confirm this booking automatically. Open Cal.com (Bookings) and accept it. If the slot was already released, offer a new time or refund the payment.";
-  const title = duplicate ? "Paid twice, please check" : confirmed ? "Paid and confirmed" : "Paid, please confirm the booking";
+  const title = short ? "Paid less than the price, please check" : duplicate ? "Paid twice, please check" : confirmed ? "Paid and confirmed" : "Paid, please confirm the booking";
   const amount = "\u20B9" + p.amount / 100;
 
   const table = `<table style="border-collapse:collapse;width:100%;background:#FAF8F5;border:1px solid #E7E2D9;border-radius:8px;overflow:hidden">
     ${row("Session", session)}
     ${row("Slot", slot)}
     ${row("Amount paid", amount)}
+    ${short ? row("Session price", "\u20B9" + p.price) : ""}
     ${attendee?.name ? row("Name", attendee.name) : ""}
     ${row("Email", email)}
     ${row("Phone given to Razorpay", p.contact)}

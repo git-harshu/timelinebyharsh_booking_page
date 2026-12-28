@@ -39,10 +39,15 @@ export function signatureOk(message, signature, secret) {
   return want.length === got.length && crypto.timingSafeEqual(want, got);
 }
 
-// True only for a payment made through this site, for a real session, at exactly that session's price.
-export function isOurs(p) {
-  const s = sessionFor(p?.notes?.slug);
-  return !!s && p.notes.source === SOURCE && p.currency === "INR" && p.amount === s.rupees * 100;
+// Looks up the order behind a payment. Only this server can create orders, so its notes and amount can be trusted;
+// notes on the payment itself may be missing or set by the browser.
+// Returns null if the payment is not for a call. short: less than the price arrived (for example, a Razorpay offer).
+export async function ourPayment(p) {
+  if (!p || p.currency !== "INR" || !/^order_\w+$/.test(p.order_id || "")) return null;
+  const order = await rzp(`/orders/${p.order_id}`);
+  const s = sessionFor(order.notes?.slug);
+  if (!s || order.notes.source !== SOURCE || order.currency !== "INR" || order.amount !== s.rupees * 100) return null;
+  return { ...p, notes: order.notes, price: s.rupees, short: p.amount < order.amount };
 }
 
 // Razorpay refunds payments that are authorised but never captured, so capture here if the account does not do it itself.
